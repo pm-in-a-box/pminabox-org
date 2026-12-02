@@ -185,9 +185,20 @@ for (const requiredClaim of [
   "Anything you can do on a computer, PM in a Box can do.",
   "$100 a month per Box",
   "Google Chat",
-  "Slack and Teams are coming later"
+  "Slack and Teams are coming later",
+  // December 2 product points: why it is different, and the model question.
+  "A chat assistant answers. An AI teammate follows through.",
+  "Can I use a different AI model?"
 ]) {
   if (!homeHtml.includes(requiredClaim)) fail(homeFile, "missing product direction statement: " + requiredClaim);
+}
+if (!homeHtml.includes("id=\"why-different\"")) fail(homeFile, "missing section #why-different");
+
+// December 2 product points: the Security page's added cards.
+const securityFile = path.join(root, "security", "index.html");
+const securityHtml = htmlByFile.get(securityFile) ?? "";
+for (const requiredPoint of ["Your Box is yours", "Its own login, like an employee", "Leaving is clean"]) {
+  if (!securityHtml.includes(requiredPoint)) fail(securityFile, "missing security point: " + requiredPoint);
 }
 
 // Marketing pages follow the December 2026 product direction. The legal
