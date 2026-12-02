@@ -185,7 +185,10 @@ for (const requiredClaim of [
   "Anything you can do on a computer, PM in a Box can do.",
   "$100 a month per Box",
   "Google Chat",
-  "Slack and Teams are coming later",
+  // December 2 second round: chat platforms, PM software and AI models.
+  "Microsoft Teams, Slack, WhatsApp and other team chat platforms are coming",
+  "PM in a Box is built to run on the AI model you prefer",
+  "Coming after alpha: Buildium, Rentvine, Propertyware, DoorLoop, Rent Manager and more.",
   // December 2 product points: why it is different, and the model question.
   "A chat assistant answers. An AI teammate follows through.",
   "Can I use a different AI model?"
