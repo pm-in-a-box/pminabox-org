@@ -230,6 +230,19 @@ textarea {
   flex: 0 0 auto;
 }
 
+.site-header__actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Book a demo and Apply live in the header buttons on wide screens and in the
+   opened menu on phones, so the menu entries are hidden until then. */
+.site-nav .site-nav__mobile-only {
+  display: none;
+}
+
 .nav-toggle {
   position: relative;
   display: none;
@@ -333,6 +346,23 @@ textarea {
 .button--light:hover {
   color: var(--forest);
   background: var(--white);
+}
+
+.button--outline-light {
+  color: var(--white);
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: none;
+}
+
+.button--outline-light:hover {
+  color: var(--forest);
+  background: var(--paper-light);
+  border-color: var(--paper-light);
+}
+
+.final-cta .button-row {
+  justify-content: center;
 }
 
 .button-row {
@@ -542,36 +572,49 @@ textarea {
   color: #f0d28d;
 }
 
-.connector-section {
+.section-note {
+  max-width: 760px;
+  margin: 2.5rem 0 0;
+  padding-top: 1.5rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+
+.section-note strong {
+  color: var(--forest);
+}
+
+.systems-section {
   color: var(--white);
   background: var(--forest-2);
 }
 
-.connector-section__layout {
+.systems-section__layout {
   display: grid;
   align-items: start;
   gap: 4rem 8rem;
   grid-template-columns: minmax(0, 0.8fr) minmax(440px, 1.2fr);
 }
 
-.connector-section h2 {
+.systems-section h2 {
   max-width: 18ch;
 }
 
-.connector-section p:not(.kicker) {
+.systems-section p:not(.kicker) {
   max-width: 570px;
   margin: 1.5rem 0;
   color: rgba(255, 255, 255, 0.68);
 }
 
-.connector-list {
+.systems-list {
   display: grid;
   border-top: 1px solid var(--line-dark);
   border-left: 1px solid var(--line-dark);
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.connector-list span {
+.systems-list span {
   min-height: 88px;
   padding: 1.15rem;
   border-right: 1px solid var(--line-dark);
@@ -1215,6 +1258,12 @@ textarea {
   .hero h1 {
     max-width: 22ch;
   }
+
+  /* Two header buttons plus four menu links do not fit beside the brand
+     below this width; the hero and the closing band still offer the demo. */
+  .site-header__demo {
+    display: none;
+  }
 }
 
 @media (max-width: 1040px) {
@@ -1232,11 +1281,11 @@ textarea {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .connector-section__layout {
+  .systems-section__layout {
     grid-template-columns: 1fr;
   }
 
-  .connector-list {
+  .systems-list {
     max-width: 760px;
   }
 
@@ -1284,8 +1333,13 @@ textarea {
     display: block;
   }
 
-  .site-header__cta {
+  .site-header__cta,
+  .site-header__actions {
     display: none;
+  }
+
+  .site-nav .site-nav__mobile-only {
+    display: block;
   }
 
   .site-nav {
@@ -1420,11 +1474,16 @@ textarea {
     grid-template-columns: 1fr;
   }
 
-  .connector-list {
+  /* One card per row: the desktop minimum height only adds empty space. */
+  .feature-detail-grid article {
+    min-height: 0;
+  }
+
+  .systems-list {
     grid-template-columns: 1fr;
   }
 
-  .connector-list span {
+  .systems-list span {
     min-height: 68px;
   }
 

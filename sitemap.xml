@@ -2,31 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://pm-in-a-box.org/</loc>
-    <lastmod>2026-08-19</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://pm-in-a-box.org/features/</loc>
-    <lastmod>2026-08-19</lastmod>
+    <loc>https://pm-in-a-box.org/use-cases/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://pm-in-a-box.org/marketplace/</loc>
-    <lastmod>2026-08-11</lastmod>
+    <loc>https://pm-in-a-box.org/security/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://pm-in-a-box.org/marketplace/agents/</loc>
-    <lastmod>2026-08-11</lastmod>
+    <loc>https://pm-in-a-box.org/early-access/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://pm-in-a-box.org/marketplace/skills/</loc>
-    <lastmod>2026-08-11</lastmod>
-  </url>
-  <url>
-    <loc>https://pm-in-a-box.org/marketplace/tools/</loc>
-    <lastmod>2026-08-11</lastmod>
-  </url>
-  <url>
-    <loc>https://pm-in-a-box.org/marketplace/connectors/</loc>
-    <lastmod>2026-08-11</lastmod>
+    <loc>https://pm-in-a-box.org/packs/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://pm-in-a-box.org/privacy/</loc>

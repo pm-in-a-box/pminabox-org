@@ -181,8 +181,41 @@ const homeHtml = htmlByFile.get(homeFile) ?? "";
 for (const retiredClaim of ["Desktop and mobile", "Free during beta", "free during beta"]) {
   if (homeHtml.includes(retiredClaim)) fail(homeFile, "contains retired availability claim: " + retiredClaim);
 }
-for (const requiredClaim of ["Hosted beta by request", "Desktop app coming soon"]) {
-  if (!homeHtml.includes(requiredClaim)) fail(homeFile, "missing availability disclosure: " + requiredClaim);
+for (const requiredClaim of [
+  "Anything you can do on a computer, PM in a Box can do.",
+  "$100 a month per Box",
+  "Google Chat",
+  "Slack and Teams are coming later"
+]) {
+  if (!homeHtml.includes(requiredClaim)) fail(homeFile, "missing product direction statement: " + requiredClaim);
+}
+
+// Marketing pages follow the December 2026 product direction. The legal
+// pages are excluded: their text changes only through a legal review.
+// Tags are stripped first so class names and URLs do not count; JSON-LD text
+// stays in because search engines read it.
+const legalFiles = new Set([path.join(root, "privacy", "index.html"), path.join(root, "eula", "index.html")]);
+const retiredTerms = [
+  /hosted beta/i,
+  /\bconnectors?\b/i,
+  /desktop app/i,
+  /open[- ]source/i,
+  /github/i,
+  /single player/i,
+  /team of agents/i,
+  /the warehouse/i,
+  /voice calls?/i,
+  /flow builder/i,
+  /\bMCP\b/,
+  /almost anything/i,
+  /\bsuper (?:employee|assistant)\b/i
+];
+for (const file of htmlFiles) {
+  if (legalFiles.has(file)) continue;
+  const text = htmlByFile.get(file).replace(/<[^>]+>/g, " ");
+  for (const term of retiredTerms) {
+    if (term.test(text)) fail(file, "contains retired wording " + term);
+  }
 }
 // License scope belongs in the agreement, not in marketing copy. Assert the
 // home page does not restate it, so the two cannot drift apart again.
@@ -204,11 +237,10 @@ for (const requiredTerm of [
   if (!normalizedTermsHtml.includes(requiredTerm)) fail(termsFile, "missing required agreement term: " + requiredTerm);
 }
 
-const marketplaceFile = path.join(root, "marketplace", "index.html");
-const marketplaceHtml = htmlByFile.get(marketplaceFile) ?? "";
-if (!marketplaceHtml.includes("Marketplace placement is not an endorsement")) {
-  fail(marketplaceFile, "missing marketplace non-endorsement disclosure");
-}
+// Packs are not live yet: the page must say so.
+const packsFile = path.join(root, "packs", "index.html");
+const packsHtml = htmlByFile.get(packsFile) ?? "";
+if (!/coming soon/i.test(packsHtml)) fail(packsFile, "Packs page must label Packs as coming soon");
 
 const sitemapFile = path.join(root, "sitemap.xml");
 const sitemap = await readFile(sitemapFile, "utf8");
