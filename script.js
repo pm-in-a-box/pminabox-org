@@ -44,4 +44,151 @@
   document.querySelectorAll("#year").forEach((year) => {
     year.textContent = String(new Date().getFullYear());
   });
+
+  // Early access application (/early-access/#apply). Posts to HubSpot's public
+  // form submission endpoint for the form "PM in a Box: early access
+  // application". Both ids are public identifiers, not secrets. The field names
+  // are the HubSpot contact properties used by APM Help's contact form, and
+  // the software values match that form's options exactly.
+  const HUBSPOT_PORTAL_ID = "4279861";
+  const EARLY_ACCESS_FORM_ID = "033dec63-568c-434b-a9e2-153be4b1046e";
+  const SUBMIT_URL =
+    "https://api.hsforms.com/submissions/v3/integration/submit/" +
+    HUBSPOT_PORTAL_ID + "/" + EARLY_ACCESS_FORM_ID;
+
+  const form = document.getElementById("apply-form");
+  if (form) {
+    const submit = form.querySelector("button[type=\"submit\"]");
+    const success = document.getElementById("apply-success");
+    const failure = document.getElementById("apply-failure");
+    const trap = form.querySelector(".apply-form__trap input");
+    const fields = [...form.querySelectorAll("input[name], select[name], textarea[name]")]
+      .filter((field) => field !== trap);
+
+    const messages = {
+      firstname: "Enter your first name.",
+      lastname: "Enter your last name.",
+      company: "Enter your company name.",
+      email: "Enter an email address, like name@company.com.",
+      phone: "Enter a phone number with 7 to 20 digits.",
+      software__c: "Choose your property management software."
+    };
+
+    const setError = (field, problem) => {
+      const error = document.getElementById(field.id + "-error");
+      if (error) error.textContent = problem;
+      if (problem) field.setAttribute("aria-invalid", "true");
+      else field.removeAttribute("aria-invalid");
+    };
+
+    const check = (field) => {
+      const value = field.value.trim();
+      let problem = "";
+      if (field.required && !value) {
+        problem = messages[field.name] || "This field is required.";
+      } else if (field.type === "email" && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        problem = messages.email;
+      } else if (field.type === "tel" && value) {
+        const digits = value.replace(/\D/g, "").length;
+        if (digits < 7 || digits > 20) problem = messages.phone;
+      }
+      setError(field, problem);
+      return !problem;
+    };
+
+    const show = (panel) => {
+      panel.hidden = false;
+      panel.focus();
+    };
+
+    fields.forEach((field) => {
+      field.addEventListener("blur", () => {
+        if (field.value.trim() || field.hasAttribute("aria-invalid")) check(field);
+      });
+      field.addEventListener("input", () => {
+        if (field.hasAttribute("aria-invalid")) check(field);
+      });
+    });
+
+    // The button stays disabled in the HTML so that nothing can be sent
+    // without this script; without JavaScript the page shows an email fallback.
+    if (submit) submit.disabled = false;
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (failure) failure.hidden = true;
+
+      const invalid = fields.filter((field) => !check(field));
+      if (invalid.length) {
+        invalid[0].focus();
+        return;
+      }
+
+      // A filled hidden field means a bot: thank it and send nothing.
+      if (trap && trap.value) {
+        form.hidden = true;
+        if (success) show(success);
+        return;
+      }
+
+      const label = submit ? submit.textContent : "";
+      if (submit) {
+        submit.disabled = true;
+        submit.textContent = "Sending";
+      }
+      form.setAttribute("aria-busy", "true");
+
+      const context = { pageUri: window.location.href, pageName: document.title };
+      const hutk = document.cookie.match(/(?:^|;\s*)hubspotutk=([^;]+)/);
+      if (hutk) context.hutk = hutk[1];
+      const payload = {
+        submittedAt: String(Date.now()),
+        fields: fields
+          .filter((field) => field.value.trim())
+          .map((field) => ({ objectTypeId: "0-1", name: field.name, value: field.value.trim() })),
+        context
+      };
+
+      let sent = false;
+      let emailRejected = false;
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 15000);
+        const response = await fetch(SUBMIT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (response.ok) {
+          sent = true;
+        } else {
+          const data = await response.json().catch(() => null);
+          const errors = (data && Array.isArray(data.errors)) ? data.errors : [];
+          emailRejected = errors.some((error) => /EMAIL/.test(error.errorType || ""));
+        }
+      } catch {
+        sent = false;
+      }
+
+      form.removeAttribute("aria-busy");
+      if (submit) {
+        submit.disabled = false;
+        submit.textContent = label;
+      }
+
+      if (sent) {
+        form.reset();
+        form.hidden = true;
+        if (success) show(success);
+      } else if (emailRejected) {
+        const email = form.querySelector("input[type=\"email\"]");
+        setError(email, "We could not accept this email address. Please check it or use another one.");
+        email.focus();
+      } else if (failure) {
+        show(failure);
+      }
+    });
+  }
 })();

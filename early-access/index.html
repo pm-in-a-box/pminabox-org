@@ -20,11 +20,11 @@
   <meta property="og:image:alt" content="PM in a Box, the AI teammate for property management teams" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Early Access, Pricing and Requirements | PM in a Box" />
-  <meta name="twitter:description" content="PM in a Box is invite-only. Apply for early access or book a demo." />
+  <meta name="twitter:description" content="PM in a Box is invite-only. Apply for early access." />
   <meta name="twitter:image" content="https://pm-in-a-box.org/og-image.png" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" href="/logo.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261202" />
+  <link rel="stylesheet" href="/styles.css?v=20261202b" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -62,12 +62,10 @@
         <a href="/security/">Security</a>
         <a href="/packs/">Packs</a>
         <a href="/early-access/" aria-current="page">Early access</a>
-        <a class="site-nav__mobile-only" href="mailto:robert@apmhelp.com?subject=PM%20in%20a%20Box%20demo%20request">Book a demo</a>
-        <a class="site-nav__mobile-only" href="mailto:robert@apmhelp.com?subject=PM%20in%20a%20Box%20early%20access%20application">Apply for early access</a>
+        <a class="site-nav__mobile-only" href="#apply">Apply for early access</a>
       </nav>
       <div class="site-header__actions">
-        <a class="button button--small button--quiet site-header__demo" href="mailto:robert@apmhelp.com?subject=PM%20in%20a%20Box%20demo%20request">Book a demo</a>
-        <a class="button button--small" href="mailto:robert@apmhelp.com?subject=PM%20in%20a%20Box%20early%20access%20application">Apply for early access</a>
+        <a class="button button--small" href="#apply">Apply for early access</a>
       </div>
     </div>
   </header>
@@ -82,8 +80,7 @@
         real voice in what we build. Space is limited in each phase.
       </p>
       <div class="button-row">
-        <a class="button" href="mailto:robert@apmhelp.com?subject=PM%20in%20a%20Box%20early%20access%20application">Apply for early access</a>
-        <a class="button button--quiet" href="mailto:robert@apmhelp.com?subject=PM%20in%20a%20Box%20demo%20request">Book a demo</a>
+        <a class="button" href="#apply">Apply for early access</a>
       </div>
     </section>
 
@@ -134,15 +131,91 @@
       </div>
     </section>
 
-    <section class="final-cta">
-      <div class="wrap final-cta__inner">
-        <p class="kicker">Now in private alpha</p>
-        <h2>Space is limited.</h2>
-        <p>Apply for early access, or book a demo to see PM in a Box at work.</p>
-        <div class="button-row">
-          <a class="button button--light" href="mailto:robert@apmhelp.com?subject=PM%20in%20a%20Box%20early%20access%20application">Apply for early access</a>
-          <a class="button button--outline-light" href="mailto:robert@apmhelp.com?subject=PM%20in%20a%20Box%20demo%20request">Book a demo</a>
+    <section class="section section--tint" id="apply" aria-labelledby="apply-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="kicker">Now in private alpha</p>
+          <h2 id="apply-title">Apply for early access.</h2>
+          <p>Space is limited. Tell us about your company and we will be in touch by email.</p>
         </div>
+
+        <noscript>
+          <p class="apply-status apply-status--error">This form needs JavaScript to send. Please email <a href="mailto:robert@apmhelp.com?subject=PM%20in%20a%20Box%20early%20access%20application">robert@apmhelp.com</a> with your name, company, phone number and property management software instead.</p>
+        </noscript>
+
+        <div class="apply-status" id="apply-success" role="status" tabindex="-1" hidden>
+          <h3>Thank you. Your application is in.</h3>
+          <p>We review every application and will be in touch by email.</p>
+        </div>
+
+        <div class="apply-status apply-status--error" id="apply-failure" role="alert" tabindex="-1" hidden>
+          <h3>Your application did not go through.</h3>
+          <p>Your answers are still in the form. Please try again in a moment, or email <a href="mailto:robert@apmhelp.com?subject=PM%20in%20a%20Box%20early%20access%20application">robert@apmhelp.com</a> with your details.</p>
+        </div>
+
+        <form class="apply-form" id="apply-form" novalidate aria-describedby="apply-note">
+          <p class="apply-form__note" id="apply-note">All fields are required except the message.</p>
+
+          <div class="apply-form__field">
+            <label for="apply-firstname">First name</label>
+            <input id="apply-firstname" name="firstname" type="text" autocomplete="given-name" maxlength="100" required aria-describedby="apply-firstname-error" />
+            <p class="apply-form__error" id="apply-firstname-error"></p>
+          </div>
+
+          <div class="apply-form__field">
+            <label for="apply-lastname">Last name</label>
+            <input id="apply-lastname" name="lastname" type="text" autocomplete="family-name" maxlength="100" required aria-describedby="apply-lastname-error" />
+            <p class="apply-form__error" id="apply-lastname-error"></p>
+          </div>
+
+          <div class="apply-form__field">
+            <label for="apply-company">Company name</label>
+            <input id="apply-company" name="company" type="text" autocomplete="organization" maxlength="200" required aria-describedby="apply-company-error" />
+            <p class="apply-form__error" id="apply-company-error"></p>
+          </div>
+
+          <div class="apply-form__field">
+            <label for="apply-email">Email</label>
+            <input id="apply-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="apply-email-error" />
+            <p class="apply-form__error" id="apply-email-error"></p>
+          </div>
+
+          <div class="apply-form__field">
+            <label for="apply-phone">Phone number</label>
+            <input id="apply-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required aria-describedby="apply-phone-error" />
+            <p class="apply-form__error" id="apply-phone-error"></p>
+          </div>
+
+          <div class="apply-form__field">
+            <label for="apply-software">Property management software</label>
+            <select id="apply-software" name="software__c" required aria-describedby="apply-software-error">
+              <option value="">Choose one</option>
+              <option value="AppFolio">AppFolio</option>
+              <option value="Buildium">Buildium</option>
+              <option value="Excel/Sheets">Yardi Breeze</option>
+              <option value="Propertyware">Propertyware</option>
+              <option value="Quickbooks Online">Quickbooks Online</option>
+              <option value="Rentvine">Rentvine</option>
+              <option value="Unavailable">Other</option>
+              <option value="Yardi">Yardi Voyager</option>
+            </select>
+            <p class="apply-form__error" id="apply-software-error"></p>
+          </div>
+
+          <div class="apply-form__field apply-form__field--wide">
+            <label for="apply-message">Anything else you'd like us to know? <span class="apply-form__optional">(optional)</span></label>
+            <textarea id="apply-message" name="your_message" rows="5" maxlength="5000"></textarea>
+          </div>
+
+          <div class="apply-form__trap" aria-hidden="true">
+            <label for="apply-website">Leave this field empty</label>
+            <input id="apply-website" name="website_check" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="apply-form__actions">
+            <button class="button" type="submit" disabled>Submit application</button>
+          </div>
+        </form>
       </div>
     </section>
   </main>
@@ -151,11 +224,11 @@
     <div class="wrap site-footer__grid">
       <div class="site-footer__brand"><a href="/" class="brand brand--footer"><img src="/logo.svg" alt="" width="28" height="34" /><span>PM in a Box</span></a><p>The AI teammate for property management teams.</p></div>
       <nav aria-label="Product"><strong>Product</strong><a href="/use-cases/">Use cases</a><a href="/security/">Security</a><a href="/packs/">Packs</a><a href="/early-access/">Early access</a></nav>
-      <nav aria-label="Company"><strong>Company</strong><a href="https://apmhelp.com" target="_blank" rel="noopener">APM Help</a><a href="mailto:robert@apmhelp.com">Contact</a><a href="mailto:robert@apmhelp.com?subject=PM%20in%20a%20Box%20demo%20request">Book a demo</a></nav>
+      <nav aria-label="Company"><strong>Company</strong><a href="https://apmhelp.com" target="_blank" rel="noopener">APM Help</a><a href="mailto:robert@apmhelp.com">Contact</a></nav>
       <nav aria-label="Legal"><strong>Legal</strong><a href="/privacy/">Privacy</a><a href="/eula/">Terms</a></nav>
     </div>
     <div class="wrap site-footer__bottom"><span>Built by <a href="https://apmhelp.com" target="_blank" rel="noopener">APM Help</a>.</span><span>&copy; <span id="year">2026</span> PM in a Box.</span></div>
   </footer>
-  <script src="/script.js?v=20260819" defer></script>
+  <script src="/script.js?v=20261202" defer></script>
 </body>
 </html>
