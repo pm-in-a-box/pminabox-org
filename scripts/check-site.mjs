@@ -193,7 +193,9 @@ for (const requiredClaim of [
   "Yes. PM in a Box works with AppFolio, Buildium, Rentvine, Yardi and other property management software.",
   "<li>Now in private beta</li>",
   // December 2 product points: why it is different, and the model question.
-  "A chat assistant answers. An AI teammate follows through.",
+  "A chat assistant answers. A super employee follows through.",
+  // December 8: the name is "super employee", as on apmhelp.com/pm-in-a-box.
+  "<h1>The super employee for <em>property management teams.</em></h1>",
   "Can I use a different AI model?"
 ]) {
   if (!homeHtml.includes(requiredClaim)) fail(homeFile, "missing product direction statement: " + requiredClaim);
@@ -227,7 +229,9 @@ const retiredTerms = [
   /almost anything/i,
   // Private beta since December 5, 2026: the alpha stage is over.
   /\balpha\b/i,
-  /\bsuper (?:employee|assistant)\b/i
+  // "Super employee" replaced "AI teammate" on December 5, 2026.
+  /\bsuper assistant\b/i,
+  /\bAI teammate\b/i
 ];
 for (const file of htmlFiles) {
   if (legalFiles.has(file)) continue;
