@@ -185,10 +185,13 @@ for (const requiredClaim of [
   "Anything you can do on a computer, PM in a Box can do.",
   "$100 a month per Box",
   "Google Chat",
-  // December 2 second round: chat platforms, PM software and AI models.
-  "Microsoft Teams, Slack, WhatsApp and other team chat platforms are coming",
+  // December 8: chat platforms, PM software and AI models, in line with
+  // apmhelp.com/pm-in-a-box (private beta since December 5).
+  "It also works in Slack, iMessage and",
+  "No. PM in a Box works in Google Chat, Slack, iMessage and WhatsApp. Microsoft Teams is coming.",
   "PM in a Box is built to run on the AI model you prefer",
-  "Coming after alpha: Buildium, Rentvine, Propertyware, DoorLoop, Rent Manager and more.",
+  "Yes. PM in a Box works with AppFolio, Buildium, Rentvine, Yardi and other property management software.",
+  "<li>Now in private beta</li>",
   // December 2 product points: why it is different, and the model question.
   "A chat assistant answers. An AI teammate follows through.",
   "Can I use a different AI model?"
@@ -222,6 +225,8 @@ const retiredTerms = [
   /flow builder/i,
   /\bMCP\b/,
   /almost anything/i,
+  // Private beta since December 5, 2026: the alpha stage is over.
+  /\balpha\b/i,
   /\bsuper (?:employee|assistant)\b/i
 ];
 for (const file of htmlFiles) {
