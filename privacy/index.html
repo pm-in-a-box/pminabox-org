@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Privacy Policy | PM in a Box</title>
-  <meta name="description" content="Learn how PM in a Box handles website, account, workspace, connector, AI provider, product analytics, and support data." />
+  <meta name="description" content="How PM in a Box handles data on its website and in the service: your team's work, the systems it signs in to, your AI provider, and support." />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta name="theme-color" content="#17251f" />
   <link rel="canonical" href="https://pm-in-a-box.org/privacy/" />
@@ -71,11 +71,9 @@
         <p>
           PM in a Box is built and operated by
           <a href="https://apmhelp.com" target="_blank" rel="noopener">APM Help</a>.
-          This policy covers pm-in-a-box.org, the hosted service, the in-app
-          marketplace, support, and official client software if and when we
-          release it. The public website is separate from the hosted Product.
-          The PM in a Box desktop application is not publicly released as of
-          this policy's effective date. A customer agreement may include
+          This policy covers pm-in-a-box.org and the PM in a Box service, with
+          its setup and support. The public website is separate from the hosted
+          Product. A customer agreement may include
           additional terms for a specific Box.
         </p>
 
@@ -86,6 +84,8 @@
           request data such as IP address and user agent for security and
           operations under the
           <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.
+          Cloudflare, which delivers the site, may also process request data
+          such as IP address and user agent.
           If you email us or interact with the public repository, we receive
           the information you choose to provide through that service.
         </p>
@@ -95,8 +95,8 @@
         <ul>
           <li><strong>Account data.</strong> Name, email address, Box membership, role, department access, sign-in records, device state, and notification settings, including whether policy-change email notices are enabled.</li>
           <li><strong>Workspace content.</strong> Shared and private chat, tasks, comments, files, email, calendar events, automations, agent and skill configuration, Box Apps, website projects, and related metadata.</li>
-          <li><strong>Connected business data.</strong> Records imported, mirrored, searched, reported on, or acted on through an authorized connector.</li>
-          <li><strong>Credentials and capabilities.</strong> Encrypted connector credentials, OAuth tokens, client sessions, expiring download links, and hashed or encrypted access tokens required to run the service.</li>
+          <li><strong>Connected business data.</strong> Records it reads or works on in the systems you give it access to, such as your property management software.</li>
+          <li><strong>Credentials.</strong> The passwords and logins you give your super employee, kept in secure vaults on the server side. They are never stored in chat or in its memory and are not shown to your team.</li>
           <li><strong>Usage and operations data.</strong> Model token usage, agent-run counts, connection and sync status, integrity records, audit logs, errors, and product activity described below.</li>
         </ul>
 
@@ -108,13 +108,6 @@
           and RealtimeKit. The customer organization owns its chats, files,
           configuration, and imported business records. PM in a Box processes
           that data to provide the service.
-        </p>
-        <p>
-          If and when an official desktop application is released and installed,
-          it may keep selected local state, including unsent drafts, the signed-in
-          session, device and extension state, expiring export links, and local
-          skill source files. A local skill or file would enter cloud storage
-          when a user saves it into the Box or uploads it.
         </p>
 
         <h2>6. AI and connected services</h2>
@@ -161,8 +154,8 @@
         <h2>8. How we use data</h2>
         <ul>
           <li>Provide, secure, maintain, and improve the service.</li>
-          <li>Authenticate users and enforce Box, department, personal, and app permissions.</li>
-          <li>Run requested agents, connectors, automations, reports, exports, apps, calls, and website builds.</li>
+          <li>Keep access within your company's chat spaces and the logins you give it.</li>
+          <li>Do the work your team asks for, such as answers, reports, follow-ups, automations, mail and website work.</li>
           <li>Send sign-in, invite, notification, support, and service messages.</li>
           <li>Measure product adoption and capacity without copying message content into analytics tables.</li>
           <li>Investigate a specific problem when a customer provides its debug ID or asks for support.</li>
@@ -175,17 +168,6 @@
           providers that process it for PM in a Box, to connected providers a
           user authorizes, within a customer organization according to product
           permissions, when a customer directs us to, or when required by law.
-          Marketplace authors do not receive the installing Box's content or
-          connector credentials through a listing install.
-        </p>
-        <p>
-          Marketplace Content submitted for publication is intended for
-          distribution and may be visible to other users together with the
-          submitter's display name, listing metadata, documentation, and update
-          history. Do not include private credentials, confidential information,
-          or personal information that you do not have the right to publish.
-          The <a href="/eula/">Terms of Use and License Agreement</a> describes
-          the distribution license granted for marketplace submissions.
         </p>
 
         <h2>10. Access, export, retention, and deletion</h2>
@@ -207,10 +189,11 @@
 
         <h2>11. Security</h2>
         <p>
-          PM in a Box uses tenant and department boundaries, server-side
-          credentials, encrypted connector secrets, signed or bearer
-          capabilities, scoped exports, audit records, and bounded agent
-          context. No system can guarantee absolute security. Customers remain
+          PM in a Box keeps passwords and logins in secure vaults on the server
+          side, reads your property management software by default and changes
+          things only when you allow it, needs a person's approval before
+          changing its own instructions, and has its own login, so you set what
+          it can open. No system can guarantee absolute security. Customers remain
           responsible for choosing appropriate access, reviewing agent output,
           and protecting the accounts and systems they connect.
         </p>
