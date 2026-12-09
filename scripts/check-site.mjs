@@ -254,8 +254,7 @@ for (const requiredTerm of [
   "Commercial use is prohibited without written permission",
   "We do not attest to any Marketplace Content",
   "License you grant for marketplace submissions",
-  // December 8 fact update (row 6): no desktop app, section 5 is beta access.
-  "<h2>5. Beta access</h2>",
+  "desktop application is not publicly released",
   "enabled policy-change"
 ]) {
   if (!normalizedTermsHtml.includes(requiredTerm)) fail(termsFile, "missing required agreement term: " + requiredTerm);
