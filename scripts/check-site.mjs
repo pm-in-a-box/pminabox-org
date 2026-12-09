@@ -195,7 +195,7 @@ for (const requiredClaim of [
   // December 2 product points: why it is different, and the model question.
   "A chat assistant answers. A super employee follows through.",
   // December 8: the name is "super employee", as on apmhelp.com/pm-in-a-box.
-  "<h1>The super employee for <em>property management teams.</em></h1>",
+  "<h1>The super employee for&nbsp;<em>property management teams.</em></h1>",
   "Can I use a different AI model?"
 ]) {
   if (!homeHtml.includes(requiredClaim)) fail(homeFile, "missing product direction statement: " + requiredClaim);

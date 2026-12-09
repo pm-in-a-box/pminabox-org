@@ -384,11 +384,11 @@ textarea {
   max-width: 22ch;
 }
 
-/* Two deliberate lines instead of whatever the measure happens to produce.
-   The italic clause is the second half of the lockup, so it owns its own line
-   at every width rather than orphaning a word. */
-.hero h1 em {
-  display: block;
+/* The italic clause flows with the sentence. "for" is tied to "property"
+   with a non-breaking space in the markup, so it never sits on a line alone,
+   and the lines are balanced at every width. */
+.hero h1 {
+  text-wrap: balance;
 }
 
 .hero__lead {
