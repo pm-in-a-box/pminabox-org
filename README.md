@@ -2,20 +2,20 @@
 
 The static product site for [pm-in-a-box.org](https://pm-in-a-box.org).
 
-PM in a Box is a hosted operations workspace for property management teams. The
-site describes the product's implemented surfaces: department chat, AI agents,
-tasks, email, calendars, automations, Box Apps, the Website studio, connectors,
-exports, computer use, MCP access, and the in-app agent and skill marketplace.
-
-This public website is separate from the hosted product and its clients. Hosted
-beta access is available by request. The PM in a Box desktop application is not
-yet publicly released.
+PM in a Box is an AI teammate for property management companies. It works
+inside the team chat the company already uses (Google Chat in alpha), and the
+whole team works with it together. The site's copy follows the product
+direction kept by the product owner; check it there before changing claims.
 
 ## Structure
 
-- index.html: product overview
-- features/index.html: complete feature tour
-- marketplace/: marketplace, agent, skill, connector, and capability pages
+- index.html: home
+- use-cases/: what PM in a Box does, grouped by team
+- security/: the confirmed security points only
+- early-access/: alpha, beta and launch phases, pricing and requirements
+- packs/: Packs, labelled coming soon
+- features/ and marketplace/: retired pages kept as noindex redirect stubs so
+  old links still land on the right new page
 - privacy/ and eula/: legal pages
 - styles.css and script.js: shared presentation and navigation
 - robots.txt and sitemap.xml: crawl directives and canonical URL inventory
@@ -45,6 +45,8 @@ Open <http://localhost:8080>.
 - The sitemap contains every indexable page and no retired page.
 - robots.txt points to the canonical sitemap.
 - Retired product positioning and em dashes do not reappear.
+- The home page carries the core product statements, marketing pages (all but
+  the legal pages) avoid retired wording, and the Packs page says coming soon.
 
 ## Deploy
 

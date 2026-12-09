@@ -230,6 +230,19 @@ textarea {
   flex: 0 0 auto;
 }
 
+.site-header__actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Apply lives in the header button on wide screens and in the opened menu on
+   phones, so the menu entry is hidden until then. */
+.site-nav .site-nav__mobile-only {
+  display: none;
+}
+
 .nav-toggle {
   position: relative;
   display: none;
@@ -333,6 +346,23 @@ textarea {
 .button--light:hover {
   color: var(--forest);
   background: var(--white);
+}
+
+.button--outline-light {
+  color: var(--white);
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: none;
+}
+
+.button--outline-light:hover {
+  color: var(--forest);
+  background: var(--paper-light);
+  border-color: var(--paper-light);
+}
+
+.final-cta .button-row {
+  justify-content: center;
 }
 
 .button-row {
@@ -542,36 +572,49 @@ textarea {
   color: #f0d28d;
 }
 
-.connector-section {
+.section-note {
+  max-width: 760px;
+  margin: 2.5rem 0 0;
+  padding-top: 1.5rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+
+.section-note strong {
+  color: var(--forest);
+}
+
+.systems-section {
   color: var(--white);
   background: var(--forest-2);
 }
 
-.connector-section__layout {
+.systems-section__layout {
   display: grid;
   align-items: start;
   gap: 4rem 8rem;
   grid-template-columns: minmax(0, 0.8fr) minmax(440px, 1.2fr);
 }
 
-.connector-section h2 {
+.systems-section h2 {
   max-width: 18ch;
 }
 
-.connector-section p:not(.kicker) {
+.systems-section p:not(.kicker) {
   max-width: 570px;
   margin: 1.5rem 0;
   color: rgba(255, 255, 255, 0.68);
 }
 
-.connector-list {
+.systems-list {
   display: grid;
   border-top: 1px solid var(--line-dark);
   border-left: 1px solid var(--line-dark);
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.connector-list span {
+.systems-list span {
   min-height: 88px;
   padding: 1.15rem;
   border-right: 1px solid var(--line-dark);
@@ -1204,6 +1247,148 @@ textarea {
   text-underline-offset: 0.2em;
 }
 
+/* Early access application form (/early-access/#apply). */
+.apply-form {
+  display: grid;
+  max-width: 760px;
+  gap: 1.1rem 1.4rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.apply-form__note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.apply-form__field {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+}
+
+.apply-form__field--wide {
+  grid-column: 1 / -1;
+}
+
+.apply-form__field label {
+  color: var(--forest);
+  font-size: 0.93rem;
+  font-weight: 650;
+}
+
+.apply-form__optional {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.apply-form input,
+.apply-form select,
+.apply-form textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.85rem;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+}
+
+.apply-form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.apply-form input:focus-visible,
+.apply-form select:focus-visible,
+.apply-form textarea:focus-visible {
+  border-color: var(--forest);
+  outline-offset: 1px;
+}
+
+.apply-form [aria-invalid="true"] {
+  border-color: var(--rust);
+  box-shadow: inset 0 0 0 1px var(--rust);
+}
+
+.apply-form__error {
+  margin: 0;
+  color: var(--rust-dark);
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+
+.apply-form__error:empty {
+  display: none;
+}
+
+.apply-form__trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.apply-form__actions {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 0.8rem;
+  justify-items: start;
+}
+
+.apply-form__actions p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.apply-form__actions a,
+.apply-status a {
+  color: var(--rust-dark);
+  font-weight: 650;
+  text-underline-offset: 0.2em;
+}
+
+.apply-form .button[disabled] {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+}
+
+.apply-status {
+  max-width: 760px;
+  margin-bottom: 1.4rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--forest);
+  border-radius: var(--radius-small);
+}
+
+.apply-status:focus {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.apply-status--error {
+  border-left-color: var(--rust);
+}
+
+.apply-status h3 {
+  margin-bottom: 0.4rem;
+}
+
+.apply-status p {
+  margin: 0;
+}
+
+.apply-status[hidden],
+.apply-form[hidden] {
+  display: none;
+}
+
 /* The two-column hero stacks earlier than everything else: below this width
    the second column is too narrow to hold both buttons on one row. */
 @media (max-width: 1120px) {
@@ -1232,11 +1417,11 @@ textarea {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .connector-section__layout {
+  .systems-section__layout {
     grid-template-columns: 1fr;
   }
 
-  .connector-list {
+  .systems-list {
     max-width: 760px;
   }
 
@@ -1284,8 +1469,13 @@ textarea {
     display: block;
   }
 
-  .site-header__cta {
+  .site-header__cta,
+  .site-header__actions {
     display: none;
+  }
+
+  .site-nav .site-nav__mobile-only {
+    display: block;
   }
 
   .site-nav {
@@ -1382,6 +1572,14 @@ textarea {
     font-size: 16px;
   }
 
+  .apply-form {
+    grid-template-columns: 1fr;
+  }
+
+  .apply-form__actions .button {
+    width: 100%;
+  }
+
   h1 {
     font-size: clamp(2.5rem, 10vw, 3.4rem);
   }
@@ -1420,11 +1618,16 @@ textarea {
     grid-template-columns: 1fr;
   }
 
-  .connector-list {
+  /* One card per row: the desktop minimum height only adds empty space. */
+  .feature-detail-grid article {
+    min-height: 0;
+  }
+
+  .systems-list {
     grid-template-columns: 1fr;
   }
 
-  .connector-list span {
+  .systems-list span {
     min-height: 68px;
   }
 

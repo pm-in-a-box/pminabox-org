@@ -181,8 +181,64 @@ const homeHtml = htmlByFile.get(homeFile) ?? "";
 for (const retiredClaim of ["Desktop and mobile", "Free during beta", "free during beta"]) {
   if (homeHtml.includes(retiredClaim)) fail(homeFile, "contains retired availability claim: " + retiredClaim);
 }
-for (const requiredClaim of ["Hosted beta by request", "Desktop app coming soon"]) {
-  if (!homeHtml.includes(requiredClaim)) fail(homeFile, "missing availability disclosure: " + requiredClaim);
+for (const requiredClaim of [
+  "Anything you can do on a computer, PM in a Box can do.",
+  "$100 a month per Box",
+  "Google Chat",
+  // December 8: chat platforms, PM software and AI models, in line with
+  // apmhelp.com/pm-in-a-box (private beta since December 5).
+  "It also works in Slack, iMessage and",
+  "No. PM in a Box works in Google Chat, Slack, iMessage and WhatsApp. Microsoft Teams is coming.",
+  "PM in a Box is built to run on the AI model you prefer",
+  "Yes. PM in a Box works with AppFolio, Buildium, Rentvine, Yardi and other property management software.",
+  "<li>Now in private beta</li>",
+  // December 2 product points: why it is different, and the model question.
+  "A chat assistant answers. A super employee follows through.",
+  // December 8: the name is "super employee", as on apmhelp.com/pm-in-a-box.
+  "<h1>The super employee for <em>property management teams.</em></h1>",
+  "Can I use a different AI model?"
+]) {
+  if (!homeHtml.includes(requiredClaim)) fail(homeFile, "missing product direction statement: " + requiredClaim);
+}
+if (!homeHtml.includes("id=\"why-different\"")) fail(homeFile, "missing section #why-different");
+
+// December 2 product points: the Security page's added cards.
+const securityFile = path.join(root, "security", "index.html");
+const securityHtml = htmlByFile.get(securityFile) ?? "";
+for (const requiredPoint of ["Your Box is yours", "Its own login, like an employee", "Leaving is clean"]) {
+  if (!securityHtml.includes(requiredPoint)) fail(securityFile, "missing security point: " + requiredPoint);
+}
+
+// Marketing pages follow the December 2026 product direction. The legal
+// pages are excluded: their text changes only through a legal review.
+// Tags are stripped first so class names and URLs do not count; JSON-LD text
+// stays in because search engines read it.
+const legalFiles = new Set([path.join(root, "privacy", "index.html"), path.join(root, "eula", "index.html")]);
+const retiredTerms = [
+  /hosted beta/i,
+  /\bconnectors?\b/i,
+  /desktop app/i,
+  /open[- ]source/i,
+  /github/i,
+  /single player/i,
+  /team of agents/i,
+  /the warehouse/i,
+  /voice calls?/i,
+  /flow builder/i,
+  /\bMCP\b/,
+  /almost anything/i,
+  // Private beta since December 5, 2026: the alpha stage is over.
+  /\balpha\b/i,
+  // "Super employee" replaced "AI teammate" on December 5, 2026.
+  /\bsuper assistant\b/i,
+  /\bAI teammate\b/i
+];
+for (const file of htmlFiles) {
+  if (legalFiles.has(file)) continue;
+  const text = htmlByFile.get(file).replace(/<[^>]+>/g, " ");
+  for (const term of retiredTerms) {
+    if (term.test(text)) fail(file, "contains retired wording " + term);
+  }
 }
 // License scope belongs in the agreement, not in marketing copy. Assert the
 // home page does not restate it, so the two cannot drift apart again.
@@ -204,11 +260,10 @@ for (const requiredTerm of [
   if (!normalizedTermsHtml.includes(requiredTerm)) fail(termsFile, "missing required agreement term: " + requiredTerm);
 }
 
-const marketplaceFile = path.join(root, "marketplace", "index.html");
-const marketplaceHtml = htmlByFile.get(marketplaceFile) ?? "";
-if (!marketplaceHtml.includes("Marketplace placement is not an endorsement")) {
-  fail(marketplaceFile, "missing marketplace non-endorsement disclosure");
-}
+// Packs are not live yet: the page must say so.
+const packsFile = path.join(root, "packs", "index.html");
+const packsHtml = htmlByFile.get(packsFile) ?? "";
+if (!/coming soon/i.test(packsHtml)) fail(packsFile, "Packs page must label Packs as coming soon");
 
 const sitemapFile = path.join(root, "sitemap.xml");
 const sitemap = await readFile(sitemapFile, "utf8");
