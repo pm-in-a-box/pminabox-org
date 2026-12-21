@@ -71,7 +71,8 @@
       company: "Enter your company name.",
       email: "Enter an email address, like name@company.com.",
       phone: "Enter a phone number with 7 to 20 digits.",
-      software__c: "Choose your property management software."
+      software__c: "Choose your property management software.",
+      team_chat_platform: "Choose where your team communicates."
     };
 
     const setError = (field, problem) => {
