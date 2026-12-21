@@ -11,6 +11,8 @@ direction kept by the product owner; check it there before changing claims.
 
 - index.html: home
 - use-cases/: what PM in a Box does, grouped by team
+- compare/: PM in a Box vs. Claude and ChatGPT, the owners' approved
+  comparison (wording is theirs; change it only on their word)
 - security/: the confirmed security points only
 - early-access/: alpha, beta and launch phases, pricing and requirements
 - packs/: Packs, labelled coming soon
@@ -45,6 +47,8 @@ Open <http://localhost:8080>.
 - The sitemap contains every indexable page and no retired page.
 - robots.txt points to the canonical sitemap.
 - Retired product positioning and em dashes do not reappear.
+- Every page with the menu links to Compare, and the Compare page has its
+  headline, all 14 feature rows and a text label on every mark.
 - The home page carries the core product statements, marketing pages (all but
   the legal pages) avoid retired wording, and the Packs page says coming soon.
 

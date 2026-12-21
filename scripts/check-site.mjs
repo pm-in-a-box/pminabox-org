@@ -233,11 +233,84 @@ const retiredTerms = [
   /\bsuper assistant\b/i,
   /\bAI teammate\b/i
 ];
+// The Compare page quotes the owners' approved comparison, which describes
+// Claude's and ChatGPT's connector catalogs. Only that one term is allowed
+// there; every other retired term is still checked on it.
+const compareFile = path.join(root, "compare", "index.html");
+const connectorTerm = retiredTerms.find((term) => term.source.includes("connectors?"));
 for (const file of htmlFiles) {
   if (legalFiles.has(file)) continue;
   const text = htmlByFile.get(file).replace(/<[^>]+>/g, " ");
   for (const term of retiredTerms) {
+    if (file === compareFile && term === connectorTerm) continue;
     if (term.test(text)) fail(file, "contains retired wording " + term);
+  }
+}
+
+// Every page with the primary menu links to the Compare page, in the header
+// menu (which is also the phone menu) and in the footer product list.
+for (const file of htmlFiles) {
+  const html = htmlByFile.get(file);
+  const primaryNav = html.match(/<nav class="site-nav" id="primary-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  if (primaryNav === undefined) continue;
+  if (!primaryNav.includes("href=\"/compare/\"")) fail(file, "primary menu is missing the Compare link");
+  const productNav = html.match(/<nav aria-label="Product">([\s\S]*?)<\/nav>/)?.[1];
+  if (productNav !== undefined && !productNav.includes("href=\"/compare/\"")) {
+    fail(file, "footer product list is missing the Compare link");
+  }
+}
+
+// The Compare page: approved wording from the owners' comparison (December
+// 2026). Whitespace is normalized so line wrapping in the HTML does not matter.
+const compareHtml = htmlByFile.get(compareFile);
+if (!compareHtml) {
+  fail(compareFile, "Compare page is missing");
+} else {
+  const compareText = compareHtml.replace(/\s+/g, " ");
+  if (!compareText.includes("<h1>Built for your whole team, not one person in one chat</h1>")) {
+    fail(compareFile, "missing the approved headline");
+  }
+  if (!compareText.includes("<title>PM in a Box vs. Claude and ChatGPT</title>")) {
+    fail(compareFile, "missing the page title");
+  }
+  const compareRows = [
+    "Multiplayer: your whole team works with one shared AI coworker",
+    "Lives in the chat apps your team already uses",
+    "Has its own login, so you set its permissions like a staff member's",
+    "Remembers context from one conversation to the next",
+    "Shared team memory: work becomes company knowledge, not one person's chat history",
+    "Keeps working after you close the chat",
+    "Builds full automated workflows, connects them to your other automations and keeps them running for months",
+    "Headless PMS: connect your PM software, then work in it from chat without ever opening its website",
+    "Connects to any system you use, not just what's in a connector catalog",
+    "Works with your inbox, Google Workspace and files",
+    "Model agnostic: not tied to one AI company",
+    "Switches models by task to cut token costs and save you money",
+    "Asks before important actions",
+    "Reads your PM software by default and changes it only if you allow it"
+  ];
+  const rowHeaders = matches(compareText, /<th scope="row">([^<]+)<\/th>/g).map((match) => match[1]);
+  if (rowHeaders.length !== compareRows.length) {
+    fail(compareFile, "expected " + compareRows.length + " feature rows, found " + rowHeaders.length);
+  }
+  for (const row of compareRows) {
+    if (!rowHeaders.includes(row)) fail(compareFile, "missing feature row: " + row);
+  }
+  for (const group of ["Team and multiplayer", "Continuity and memory", "Connections and model choice", "Security and control"]) {
+    if (!compareText.includes("<th scope=\"rowgroup\">" + group + "</th>")) fail(compareFile, "missing table group: " + group);
+  }
+  // Each feature row has three answers, and each answer's mark carries a
+  // text label, so the marks never rely on colour alone.
+  const markLabels = matches(compareText, /<span class="sr-only">(Included|Partly|Not offered)\. <\/span>/g);
+  if (markLabels.length !== compareRows.length * 3) {
+    fail(compareFile, "expected " + compareRows.length * 3 + " labelled marks, found " + markLabels.length);
+  }
+  for (const sentence of [
+    "Compared December 2026 from each company's public product pages.",
+    "Beta: $100 a month per Box, plus your own AI plan",
+    "Apply for early access"
+  ]) {
+    if (!compareText.includes(sentence)) fail(compareFile, "missing approved sentence: " + sentence);
   }
 }
 // License scope belongs in the agreement, not in marketing copy. Assert the
