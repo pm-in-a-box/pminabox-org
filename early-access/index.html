@@ -201,6 +201,19 @@
             <p class="apply-form__error" id="apply-software-error"></p>
           </div>
 
+          <div class="apply-form__field">
+            <label for="apply-teamchat">Where does your team primarily communicate?</label>
+            <select id="apply-teamchat" name="team_chat_platform" required aria-describedby="apply-teamchat-error">
+              <option value="">Choose one</option>
+              <option value="Google Chat">Google Chat</option>
+              <option value="Slack">Slack</option>
+              <option value="iMessage">iMessage</option>
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Other">Other</option>
+            </select>
+            <p class="apply-form__error" id="apply-teamchat-error"></p>
+          </div>
+
           <div class="apply-form__field apply-form__field--wide">
             <label for="apply-message">Anything else you'd like us to know? <span class="apply-form__optional">(optional)</span></label>
             <textarea id="apply-message" name="your_message" rows="5" maxlength="5000"></textarea>
