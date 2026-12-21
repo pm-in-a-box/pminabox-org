@@ -187,8 +187,8 @@ for (const requiredClaim of [
   "Google Chat",
   // December 8: chat platforms, PM software and AI models, in line with
   // apmhelp.com/pm-in-a-box (private beta since December 5).
-  "It also works in Slack, iMessage and",
-  "No. PM in a Box works in Google Chat, Slack, iMessage and WhatsApp. Microsoft Teams is coming.",
+  "It also works in Slack, Microsoft Teams, iMessage and WhatsApp.",
+  "No. PM in a Box works in Google Chat, Slack, Microsoft Teams, iMessage and WhatsApp.",
   "PM in a Box is built to run on the AI model you prefer",
   "Yes. PM in a Box works with AppFolio, Buildium, Rentvine, Yardi and other property management software.",
   "<li>Now in private beta</li>",
