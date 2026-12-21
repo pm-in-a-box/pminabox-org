@@ -72,7 +72,8 @@
       email: "Enter an email address, like name@company.com.",
       phone: "Enter a phone number with 7 to 20 digits.",
       software__c: "Choose your property management software.",
-      team_chat_platform: "Choose where your team communicates."
+      team_chat_platform: "Choose where your team communicates.",
+      team_chat_platform_other: "Tell us which platform your team uses."
     };
 
     const setError = (field, problem) => {
@@ -111,6 +112,24 @@
       });
     });
 
+    // "Which platform?" shows, and is required, only when the team chat
+    // answer is "Other". Hidden, it is emptied so that it is never sent.
+    const teamChat = document.getElementById("apply-teamchat");
+    const teamChatOther = document.getElementById("apply-teamchat-other");
+    const teamChatOtherField = document.getElementById("apply-teamchat-other-field");
+    const syncTeamChatOther = () => {
+      if (!teamChat || !teamChatOther || !teamChatOtherField) return;
+      const isOther = teamChat.value === "Other";
+      teamChatOtherField.hidden = !isOther;
+      teamChatOther.required = isOther;
+      if (!isOther) {
+        teamChatOther.value = "";
+        setError(teamChatOther, "");
+      }
+    };
+    if (teamChat) teamChat.addEventListener("change", syncTeamChatOther);
+    syncTeamChatOther();
+
     // The button stays disabled in the HTML so that nothing can be sent
     // without this script; without JavaScript the page shows an email fallback.
     if (submit) submit.disabled = false;
@@ -145,7 +164,7 @@
       const payload = {
         submittedAt: String(Date.now()),
         fields: fields
-          .filter((field) => field.value.trim())
+          .filter((field) => field.value.trim() && !field.closest(".apply-form__field[hidden]"))
           .map((field) => ({ objectTypeId: "0-1", name: field.name, value: field.value.trim() })),
         context
       };

@@ -1385,7 +1385,8 @@ textarea {
 }
 
 .apply-status[hidden],
-.apply-form[hidden] {
+.apply-form[hidden],
+.apply-form__field[hidden] {
   display: none;
 }
 

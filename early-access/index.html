@@ -24,7 +24,7 @@
   <meta name="twitter:image" content="https://pm-in-a-box.org/og-image.png" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" href="/logo.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261209" />
+  <link rel="stylesheet" href="/styles.css?v=20261221" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -214,6 +214,12 @@
             <p class="apply-form__error" id="apply-teamchat-error"></p>
           </div>
 
+          <div class="apply-form__field" id="apply-teamchat-other-field" hidden>
+            <label for="apply-teamchat-other">Which platform?</label>
+            <input id="apply-teamchat-other" name="team_chat_platform_other" type="text" maxlength="100" aria-describedby="apply-teamchat-other-error" />
+            <p class="apply-form__error" id="apply-teamchat-other-error"></p>
+          </div>
+
           <div class="apply-form__field apply-form__field--wide">
             <label for="apply-message">Anything else you'd like us to know? <span class="apply-form__optional">(optional)</span></label>
             <textarea id="apply-message" name="your_message" rows="5" maxlength="5000"></textarea>
@@ -241,6 +247,6 @@
     </div>
     <div class="wrap site-footer__bottom"><span>Built by <a href="https://apmhelp.com" target="_blank" rel="noopener">APM Help</a>.</span><span>&copy; <span id="year">2026</span> PM in a Box.</span></div>
   </footer>
-  <script src="/script.js?v=20261202" defer></script>
+  <script src="/script.js?v=20261221" defer></script>
 </body>
 </html>
