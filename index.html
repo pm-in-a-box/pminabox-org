@@ -28,7 +28,7 @@
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" href="/logo.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261221b" />
+  <link rel="stylesheet" href="/styles.css?v=20261231" />
 
   <script type="application/ld+json">
   {
@@ -81,7 +81,7 @@
           "availability": "https://schema.org/LimitedAvailability",
           "price": "100",
           "priceCurrency": "USD",
-          "description": "Beta access by application. $100 a month per Box, plus the customer's own AI plan."
+          "description": "Beta access by invitation, through a referral from an existing Box owner. $100 a month per Box, plus the customer's own AI plan."
         },
         "provider": {
           "@id": "https://pm-in-a-box.org/#organization"
@@ -112,10 +112,10 @@
         <a href="/security/">Security</a>
         <a href="/packs/">Packs</a>
         <a href="/early-access/">Early access</a>
-        <a class="site-nav__mobile-only" href="/early-access/#apply">Apply for early access</a>
+        <a class="site-nav__mobile-only" href="#request">Request an invitation</a>
       </nav>
       <div class="site-header__actions">
-        <a class="button button--small" href="/early-access/#apply">Apply for early access</a>
+        <a class="button button--small" href="#request">Request an invitation</a>
       </div>
     </div>
   </header>
@@ -132,13 +132,86 @@
           inside your team chat, so your whole team can hand it real work, from
           owner reports to data pulls to follow-ups, and watch it get done.
         </p>
+        <ul class="hero__points" aria-label="What it is like">
+          <li>Ask in your team chat</li>
+          <li>See the work done</li>
+          <li>Always on</li>
+          <li>Shared by your whole team</li>
+        </ul>
+        <p class="hero__price">
+          $100 a month per Box, plus your own AI plan. Invitations go out by
+          referral from an existing Box owner or their super employee.
+        </p>
         <div class="button-row">
-          <a class="button" href="/early-access/#apply">Apply for early access</a>
+          <a class="button" href="#request">Request an invitation</a>
         </div>
         <ul class="hero__facts" aria-label="Availability">
           <li>Now in private beta</li>
+          <li>By referral only</li>
           <li>Space is limited</li>
         </ul>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="example-chats" aria-labelledby="example-chats-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="kicker">Example chats</p>
+          <h2 id="example-chats-title">Hand it the work the way you would a coworker.</h2>
+          <p>Examples of everyday work your team can hand over, in the chat you already use.</p>
+        </div>
+        <div class="chat-examples">
+          <figure class="chat-example">
+            <figcaption><strong>Google Chat</strong><span>Accounting space</span></figcaption>
+            <ol class="chat-example__messages">
+              <li class="chat-example__message"><span class="chat-example__who">You</span><p>@PM in a Box which units have been vacant over 30 days?</p></li>
+              <li class="chat-example__message chat-example__message--box"><span class="chat-example__who">PM in a Box</span><p>They're in this sheet, longest vacant first.</p><span class="chat-example__file">Vacant units <small>Google Sheets</small></span></li>
+              <li class="chat-example__message"><span class="chat-example__who">You</span><p>Can you draft a note to each owner?</p></li>
+              <li class="chat-example__message chat-example__message--box"><span class="chat-example__who">PM in a Box</span><p>Done. The drafts are ready for you to look over before they go out.</p></li>
+            </ol>
+          </figure>
+          <figure class="chat-example">
+            <figcaption><strong>Slack</strong><span>#collections</span></figcaption>
+            <ol class="chat-example__messages">
+              <li class="chat-example__message"><span class="chat-example__who">You</span><p>@PM in a Box who's late on rent this month?</p></li>
+              <li class="chat-example__message chat-example__message--box"><span class="chat-example__who">PM in a Box</span><p>Here's the list, with a reminder drafted for each tenant. I flagged the ones that are ready to escalate.</p></li>
+              <li class="chat-example__message"><span class="chat-example__who">You</span><p>Send the reminders.</p></li>
+              <li class="chat-example__message chat-example__message--box"><span class="chat-example__who">PM in a Box</span><p>Sent. I'll check again tomorrow morning.</p></li>
+            </ol>
+          </figure>
+          <figure class="chat-example">
+            <figcaption><strong>Microsoft Teams</strong><span>Leadership</span></figcaption>
+            <ol class="chat-example__messages">
+              <li class="chat-example__message"><span class="chat-example__who">You</span><p>@PM in a Box can you post the Monday numbers here every week?</p></li>
+              <li class="chat-example__message chat-example__message--box"><span class="chat-example__who">PM in a Box</span><p>Yes. Occupancy, delinquency and open work orders, here every Monday morning.</p></li>
+              <li class="chat-example__message"><span class="chat-example__who">You</span><p>Perfect, thanks.</p></li>
+            </ol>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="steps" aria-labelledby="steps-title">
+      <div class="section-heading">
+        <p class="kicker">In three steps</p>
+        <h2 id="steps-title">Ask. It works. You stay in control.</h2>
+      </div>
+      <div class="feature-detail-grid feature-detail-grid--steps">
+        <article>
+          <p class="kicker">1</p>
+          <h3>Message it like anyone on your team.</h3>
+          <p>@mention it in a space or send it a direct message, a photo or a voice message. Nothing changes except who you message.</p>
+        </article>
+        <article>
+          <p class="kicker">2</p>
+          <h3>It does the work and follows through.</h3>
+          <p>Anything you can do on a computer, it can do. It keeps its own task list and sees the work through.</p>
+        </article>
+        <article>
+          <p class="kicker">3</p>
+          <h3>You decide what it can see and do.</h3>
+          <p>Your logins stay in a secure vault. It reads your property management software by default and only makes changes when you allow it.</p>
+        </article>
       </div>
     </section>
 
@@ -345,15 +418,21 @@
         <p class="kicker">Early access</p>
         <h2>PM in a Box is invite-only.</h2>
         <p>
-          We're rolling out slowly so every company gets hands-on setup and a
-          real voice in what we build. Space is limited in each phase.
+          Invitations go out by referral from an existing Box owner or their
+          super employee. We're rolling out slowly so every company gets
+          hands-on setup and a real voice in what we build. Space is limited.
         </p>
       </div>
       <ol class="process-list">
-        <li><span>1</span><div><h3>Beta (now)</h3><p>A limited group of property management companies. Personal setup, direct line to the team, and your feedback shapes the roadmap.</p></div></li>
-        <li><span>2</span><div><h3>Launch (date to be announced)</h3><p>General availability.</p></div></li>
+        <li><span>1</span><div><h3>Get a referral</h3><p>Ask a Box owner you know, or their super employee, to refer you.</p></div></li>
+        <li><span>2</span><div><h3>Request an invitation</h3><p>Tell us who referred you, about your company and the software you run.</p></div></li>
+        <li><span>3</span><div><h3>We review your request</h3><p>We review every request and reply by email. Personal setup is included.</p></div></li>
       </ol>
-      <p class="section-link"><a href="/early-access/">Pricing, requirements and how to apply <span aria-hidden="true">&rarr;</span></a></p>
+      <p class="section-note">
+        No referral yet? Join the waiting list with the same form. Invitations
+        go out by referral first.
+      </p>
+      <p class="section-link"><a href="/early-access/">Pricing, requirements and how to join <span aria-hidden="true">&rarr;</span></a></p>
     </section>
 
     <section class="statement" id="pricing">
@@ -395,20 +474,142 @@
           <span>Not on its own. PM in a Box works with your data where it lives. If you want something kept, for example chosen reports exported into your own Google Drive on a schedule, ask your super employee and it sets that up.</span>
         </div>
         <div>
+          <strong>How do I get an invitation?</strong>
+          <span>Through a referral from an existing Box owner or their super employee. Put their name on the request form.</span>
+        </div>
+        <div>
+          <strong>What if I don't know a Box owner?</strong>
+          <span>Join the waiting list with the same form and leave the referral empty. Invitations go out by referral first, and we will be in touch by email if a place opens up.</span>
+        </div>
+        <div>
           <strong>Can I use a different AI model?</strong>
           <span>Yes. You can power PM in a Box with the model you prefer: Claude, ChatGPT, Gemini, Grok, or an open model.</span>
         </div>
       </div>
     </section>
 
-    <section class="final-cta">
-      <div class="wrap final-cta__inner">
-        <p class="kicker">Now in private beta</p>
-        <h2>Space is limited.</h2>
-        <p>Apply for early access to see PM in a Box at work.</p>
-        <div class="button-row">
-          <a class="button button--light" href="/early-access/#apply">Apply for early access</a>
+    <section class="section section--tint" id="request" aria-labelledby="request-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="kicker">Now in private beta</p>
+          <h2 id="request-title">Request an invitation.</h2>
+          <p>Space is limited, and invitations go out by referral. No referral yet? The same form puts you on the waiting list.</p>
         </div>
+
+        <noscript>
+          <p class="apply-status apply-status--error">This form needs JavaScript to send. Please email <a href="mailto:robert@apmhelp.com?subject=PM%20in%20a%20Box%20invitation%20request">robert@apmhelp.com</a> with your name, company, number of units, property management software and who referred you instead.</p>
+        </noscript>
+
+        <div class="apply-status" id="apply-success" role="status" tabindex="-1" hidden>
+          <h3>Thank you. Your invitation request is in.</h3>
+          <p>We check every referral and will be in touch by email.</p>
+        </div>
+
+        <div class="apply-status" id="apply-success-waitlist" role="status" tabindex="-1" hidden>
+          <h3>Thank you. You're on the waiting list.</h3>
+          <p>Invitations go out by referral first. We will be in touch by email if a place opens up.</p>
+        </div>
+
+        <div class="apply-status apply-status--error" id="apply-failure" role="alert" tabindex="-1" hidden>
+          <h3>Your request did not go through.</h3>
+          <p>Your answers are still in the form. Please try again in a moment, or email <a href="mailto:robert@apmhelp.com?subject=PM%20in%20a%20Box%20invitation%20request">robert@apmhelp.com</a> with your details.</p>
+        </div>
+
+        <form class="apply-form" id="apply-form" novalidate aria-describedby="apply-note">
+          <p class="apply-form__note" id="apply-note">All fields are required except who referred you and the message.</p>
+
+          <div class="apply-form__field apply-form__field--wide apply-form__field--referral">
+            <label for="apply-referral">Who referred you?</label>
+            <p class="apply-form__hint" id="apply-referral-hint">Invitations go out by referral from an existing Box owner or their super employee. Give their name, and their company if you know it. No referral yet? Leave this empty to join the waiting list.</p>
+            <input id="apply-referral" name="referred_by" type="text" maxlength="200" aria-describedby="apply-referral-hint" />
+          </div>
+
+          <div class="apply-form__field">
+            <label for="apply-firstname">First name</label>
+            <input id="apply-firstname" name="firstname" type="text" autocomplete="given-name" maxlength="100" required aria-describedby="apply-firstname-error" />
+            <p class="apply-form__error" id="apply-firstname-error"></p>
+          </div>
+
+          <div class="apply-form__field">
+            <label for="apply-lastname">Last name</label>
+            <input id="apply-lastname" name="lastname" type="text" autocomplete="family-name" maxlength="100" required aria-describedby="apply-lastname-error" />
+            <p class="apply-form__error" id="apply-lastname-error"></p>
+          </div>
+
+          <div class="apply-form__field">
+            <label for="apply-company">Company name</label>
+            <input id="apply-company" name="company" type="text" autocomplete="organization" maxlength="200" required aria-describedby="apply-company-error" />
+            <p class="apply-form__error" id="apply-company-error"></p>
+          </div>
+
+          <div class="apply-form__field">
+            <label for="apply-units">Number of units</label>
+            <input id="apply-units" name="units_under_management" type="text" inputmode="numeric" autocomplete="off" maxlength="12" required aria-describedby="apply-units-error" />
+            <p class="apply-form__error" id="apply-units-error"></p>
+          </div>
+
+          <div class="apply-form__field">
+            <label for="apply-email">Email</label>
+            <input id="apply-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="apply-email-error" />
+            <p class="apply-form__error" id="apply-email-error"></p>
+          </div>
+
+          <div class="apply-form__field">
+            <label for="apply-phone">Phone number</label>
+            <input id="apply-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required aria-describedby="apply-phone-error" />
+            <p class="apply-form__error" id="apply-phone-error"></p>
+          </div>
+
+          <div class="apply-form__field">
+            <label for="apply-software">Property management software</label>
+            <select id="apply-software" name="software__c" required aria-describedby="apply-software-error">
+              <option value="">Choose one</option>
+              <option value="AppFolio">AppFolio</option>
+              <option value="Buildium">Buildium</option>
+              <option value="Excel/Sheets">Yardi Breeze</option>
+              <option value="Propertyware">Propertyware</option>
+              <option value="Quickbooks Online">Quickbooks Online</option>
+              <option value="Rentvine">Rentvine</option>
+              <option value="Unavailable">Other</option>
+              <option value="Yardi">Yardi Voyager</option>
+            </select>
+            <p class="apply-form__error" id="apply-software-error"></p>
+          </div>
+
+          <div class="apply-form__field">
+            <label for="apply-teamchat">Where does your team primarily communicate?</label>
+            <select id="apply-teamchat" name="team_chat_platform" required aria-describedby="apply-teamchat-error">
+              <option value="">Choose one</option>
+              <option value="Google Chat">Google Chat</option>
+              <option value="Slack">Slack</option>
+              <option value="Microsoft Teams">Microsoft Teams</option>
+              <option value="iMessage">iMessage</option>
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Other">Other</option>
+            </select>
+            <p class="apply-form__error" id="apply-teamchat-error"></p>
+          </div>
+
+          <div class="apply-form__field" id="apply-teamchat-other-field" hidden>
+            <label for="apply-teamchat-other">Which platform?</label>
+            <input id="apply-teamchat-other" name="team_chat_platform_other" type="text" maxlength="100" aria-describedby="apply-teamchat-other-error" />
+            <p class="apply-form__error" id="apply-teamchat-other-error"></p>
+          </div>
+
+          <div class="apply-form__field apply-form__field--wide">
+            <label for="apply-message">Anything else you'd like us to know? <span class="apply-form__optional">(optional)</span></label>
+            <textarea id="apply-message" name="your_message" rows="5" maxlength="4000"></textarea>
+          </div>
+
+          <div class="apply-form__trap" aria-hidden="true">
+            <label for="apply-website">Leave this field empty</label>
+            <input id="apply-website" name="website_check" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="apply-form__actions">
+            <button class="button" type="submit" disabled>Request an invitation</button>
+          </div>
+        </form>
       </div>
     </section>
   </main>
@@ -447,6 +648,6 @@
     </div>
   </footer>
 
-  <script src="/script.js?v=20261202" defer></script>
+  <script src="/script.js?v=20261231" defer></script>
 </body>
 </html>
