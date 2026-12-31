@@ -1390,6 +1390,161 @@ textarea {
   display: none;
 }
 
+.apply-form__hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.apply-form__field--referral {
+  padding: 1rem 1.1rem 1.1rem;
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--rust);
+  border-radius: var(--radius-small);
+}
+
+.apply-status__preview {
+  margin-top: 0.6rem !important;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-style: italic;
+}
+
+/* Home: the four short points and the price line under the hero lead,
+   as on dynasty.computer. */
+.hero__points {
+  display: grid;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  gap: 0.45rem 1.25rem;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  list-style: none;
+}
+
+.hero__points li {
+  position: relative;
+  padding-left: 1.4rem;
+  color: var(--forest);
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.hero__points li::before {
+  position: absolute;
+  top: 0.15em;
+  left: 0;
+  color: var(--rust);
+  content: "\2713";
+}
+
+.hero__price {
+  max-width: 46ch;
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+/* Home: example chats. */
+.chat-examples {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.chat-example {
+  margin: 0;
+  padding: 1.25rem;
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-small);
+}
+
+.chat-example figcaption {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--forest);
+  font-size: 0.86rem;
+  gap: 1rem;
+}
+
+.chat-example figcaption span {
+  color: var(--muted);
+}
+
+.chat-example__messages {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.chat-example__message {
+  justify-self: start;
+  max-width: 92%;
+  padding: 0.6rem 0.8rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+}
+
+.chat-example__message--box {
+  justify-self: end;
+  background: var(--sage);
+  border-color: transparent;
+}
+
+.chat-example__who {
+  display: block;
+  color: var(--forest);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.chat-example__message p {
+  margin: 0.15rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.chat-example__file {
+  display: block;
+  margin-top: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  background: var(--paper-light);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.chat-example__file small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.feature-detail-grid--steps article {
+  min-height: 0;
+}
+
+@media (max-width: 1040px) {
+  .chat-examples {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 620px) {
+  .hero__points {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* The two-column hero stacks earlier than everything else: below this width
    the second column is too narrow to hold both buttons on one row. */
 @media (max-width: 1120px) {

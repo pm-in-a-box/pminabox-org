@@ -308,11 +308,39 @@ if (!compareHtml) {
   for (const sentence of [
     "Compared December 2026 from each company's public product pages.",
     "Beta: $100 a month per Box, plus your own AI plan",
-    "Apply for early access"
+    // December 31: every early access button says "Request an invitation".
+    "Request an invitation"
   ]) {
     if (!compareText.includes(sentence)) fail(compareFile, "missing approved sentence: " + sentence);
   }
 }
+// December 31: invitations by referral. No page offers to start or apply on
+// one's own; the request form (home #request, early access #apply) asks who
+// referred the person and for the number of units, and says that without a
+// referral the same form joins the waiting list.
+for (const file of htmlFiles) {
+  if (/Apply for early access|Get started/i.test(htmlByFile.get(file).replace(/<[^>]+>/g, " "))) {
+    fail(file, "offers to apply or get started; the button is \"Request an invitation\"");
+  }
+}
+for (const [file, anchor] of [[homeFile, "request"], [path.join(root, "early-access", "index.html"), "apply"]]) {
+  const html = htmlByFile.get(file) ?? "";
+  const text = html.replace(/\s+/g, " ");
+  if (!html.includes("id=\"" + anchor + "\"")) fail(file, "missing the request form section #" + anchor);
+  for (const needed of [
+    "name=\"referred_by\"",
+    "name=\"units_under_management\"",
+    "id=\"apply-success-waitlist\"",
+    "Invitations go out by referral from an existing Box owner or their super employee.",
+    "Leave this empty to join the waiting list."
+  ]) {
+    if (!text.includes(needed)) fail(file, "request form is missing: " + needed);
+  }
+  if (/<input[^>]*name="referred_by"[^>]*\brequired\b/.test(html)) {
+    fail(file, "the referral must stay optional: empty means the waiting list");
+  }
+}
+
 // License scope belongs in the agreement, not in marketing copy. Assert the
 // home page does not restate it, so the two cannot drift apart again.
 if (/noncommercial|non-commercial/i.test(homeHtml)) {

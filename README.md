@@ -51,6 +51,13 @@ Open <http://localhost:8080>.
   headline, all 14 feature rows and a text label on every mark.
 - The home page carries the core product statements, marketing pages (all but
   the legal pages) avoid retired wording, and the Packs page says coming soon.
+- Invitations go by referral: no page says "Apply for early access" or "Get
+  started", and the request form (home #request, early access #apply) asks
+  who referred the person, with an empty referral meaning the waiting list.
+
+`scripts/test-invite-form.mjs` (also run by `npm test`) checks what the
+request form sends to HubSpot. The form sends only from pm-in-a-box.org; on
+a preview copy or a local server it shows the confirmation and sends nothing.
 
 ## Deploy
 
